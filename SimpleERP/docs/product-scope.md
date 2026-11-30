@@ -38,6 +38,8 @@ O produto deve reduzir duplicidade de cadastros e lançamentos, oferecer visibil
 
 Um fluxo candidato é cadastro de cliente e produto → pedido de venda → movimentação de estoque → conta a receber. Ele ainda precisa ser aprovado como prioridade do MVP.
 
+A correspondência entre os nomes da referência TOTVS e os módulos/etapas do SimpleERP está registrada em [matriz de módulos](../Specs/plan/module-mapping-totvs.md). O alinhamento é conceitual, não uma reprodução 1:1.
+
 ## Evoluções posteriores
 
 Faturamento/fiscal, contabilidade avançada, produção/MRP, RH, CRM, projetos/serviços, logística avançada, canais de venda, BI, GED, automação BPM, aplicativo móvel, portal do contador e APIs públicas. Cada item depende de validação de mercado, requisitos legais e prioridade.

@@ -41,6 +41,8 @@
 | 6. Produção inicial | Deploy, HTTPS, monitoramento, backup e restauração demonstrados | Não iniciado |
 | 7. Escala | Redundância/failover se as metas de serviço exigirem | Condicional |
 
+A relação entre as áreas de referência da TOTVS, o MVP e as evoluções do SimpleERP está detalhada na [matriz de módulos](../Specs/plan/module-mapping-totvs.md).
+
 ## Próxima sequência recomendada
 
 1. Registrar as decisões pendentes em [plano do MVP](../Specs/plan/mvp.md).

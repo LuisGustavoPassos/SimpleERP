@@ -5,7 +5,7 @@ Use esta pasta para registrar requisitos verificáveis antes e durante a impleme
 ## Estrutura
 
 - `constitution/`: princípios duradouros do produto e regras arquiteturais.
-- `plan/`: recorte do MVP, fases e decisões ainda abertas.
+- `plan/`: recorte do MVP, fases, decisões ainda abertas e mapeamento de referências de módulos.
 - `features/`: especificações de funcionalidades, cada uma com estado, escopo, requisitos e critérios de aceite.
 
 ## Estados permitidos

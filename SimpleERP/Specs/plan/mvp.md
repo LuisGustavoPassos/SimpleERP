@@ -1,7 +1,7 @@
 # Plano e decisões do MVP
 
 **Estado:** proposto; requer validação do responsável pelo produto.  
-**Base:** [escopo do produto](../../docs/product-scope.md) e [roadmap](../../docs/roadmap.md).  
+**Base:** [escopo do produto](../../docs/product-scope.md), [roadmap](../../docs/roadmap.md) e [correspondência dos módulos com a TOTVS](module-mapping-totvs.md).  
 **Revisado em:** 2026-11-22.
 
 ## Objetivo
