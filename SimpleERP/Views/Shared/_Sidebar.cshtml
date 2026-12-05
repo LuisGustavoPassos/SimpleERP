@@ -1,8 +1,10 @@
-@{
+﻿@{
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
 
     var painelAtivo = currentController == "Home" ? "is-active" : "";
     var produtosAtivo = currentController == "Produtos" ? "is-active" : "";
+    var clientesAtivo = currentController == "Clientes" ? "is-active" : "";
+    var fornecedoresAtivo = currentController == "Fornecedores" ? "is-active" : "";
     var usuariosAtivo = currentController == "Usuarios" ? "is-active" : "";
 }
 
@@ -27,11 +29,18 @@
         <div class="app-sidebar__group">
             <span class="app-sidebar__group-title">Cadastros</span>
 
-            <a class="app-sidebar__link @produtosAtivo"
-               asp-controller="Produtos"
-               asp-action="Index">
-                Produtos
-            </a>
+            <a class="app-sidebar__link @clientesAtivo" asp-controller="Clientes" asp-action="Index">Clientes</a>
+            <a class="app-sidebar__link @fornecedoresAtivo" asp-controller="Fornecedores" asp-action="Index">Fornecedores</a>
+            <a class="app-sidebar__link @produtosAtivo" asp-controller="Produtos" asp-action="Index">Produtos</a>
+        </div>
+
+        <div class="app-sidebar__group">
+            <span class="app-sidebar__group-title">Operação</span>
+            <span class="app-sidebar__link app-sidebar__link--disabled" aria-disabled="true" title="Módulo ainda não implementado">Vendas <small>Em breve</small></span>
+            <span class="app-sidebar__link app-sidebar__link--disabled" aria-disabled="true" title="Módulo ainda não implementado">Compras <small>Em breve</small></span>
+            <span class="app-sidebar__link app-sidebar__link--disabled" aria-disabled="true" title="Módulo ainda não implementado">Estoque <small>Em breve</small></span>
+            <span class="app-sidebar__link app-sidebar__link--disabled" aria-disabled="true" title="Módulo ainda não implementado">Financeiro <small>Em breve</small></span>
+            <span class="app-sidebar__link app-sidebar__link--disabled" aria-disabled="true" title="Módulo ainda não implementado">Relatórios <small>Em breve</small></span>
         </div>
 
         <div class="app-sidebar__group">

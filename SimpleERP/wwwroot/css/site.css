@@ -1,4 +1,4 @@
-/*Modo Claro*/
+﻿/*Modo Claro*/
 :root {
   color-scheme: light;
 
@@ -332,4 +332,17 @@ a {
   --bs-table-striped-color: var(--color-text);
   --bs-table-active-color: var(--color-text);
   --bs-table-hover-color: var(--color-text);
+}
+.app-sidebar__link--disabled {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--color-text-muted);
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.app-sidebar__link--disabled small {
+  font-size: 0.65rem;
+  font-weight: 500;
 }
