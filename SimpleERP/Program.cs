@@ -1,11 +1,14 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using SimpleERP.Data;
+using SimpleERP.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<IEmpresaAtual, EmpresaAtual>();
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 // Registra o contexto para build
