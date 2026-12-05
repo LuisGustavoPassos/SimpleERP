@@ -1,0 +1,21 @@
+@model SimpleERP.Models.Cliente
+
+@{ ViewData["Title"] = "Arquivar cliente"; }
+
+<div class="container py-3">
+    <p class="text-muted text-uppercase small mb-1">Cadastros compartilhados</p>
+    <h1 class="h3 mb-3">Arquivar cliente</h1>
+    <div class="alert alert-warning" role="alert">
+        O cadastro será marcado como inativo e continuará disponível no histórico. Você poderá reativá-lo pela edição.
+    </div>
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+            <h2 class="h5">@Model.Nome</h2>
+            <p class="text-muted mb-0">Documento: @(string.IsNullOrWhiteSpace(Model.Documento) ? "—" : Model.Documento)</p>
+        </div>
+    </div>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-flex gap-2 mt-3">
+        <button type="submit" class="btn btn-danger">Confirmar arquivamento</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+</div>
