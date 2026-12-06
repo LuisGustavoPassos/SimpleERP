@@ -4,6 +4,42 @@
     ViewData["Title"] = "Fornecedores";
     var buscaAtual = ViewBag.Busca as string ?? string.Empty;
     var statusAtual = ViewBag.Status as string ?? "ativos";
+    var tabela = new SimpleERP.ViewModels.TabelaDadosViewModel
+    {
+        MensagemVazia = "Nenhum fornecedor encontrado.",
+        Colunas =
+        [
+            new() { Titulo = "Nome" },
+            new() { Titulo = "Razão social" },
+            new() { Titulo = "Documento" },
+            new() { Titulo = "E-mail" },
+            new() { Titulo = "Telefone" },
+            new() { Titulo = "Status" }
+        ],
+        Linhas = Model.Select(fornecedor => new SimpleERP.ViewModels.TabelaLinhaViewModel
+        {
+            Id = fornecedor.Id,
+            Celulas =
+            [
+                new() { Texto = fornecedor.Nome },
+                new() { Texto = fornecedor.RazaoSocial },
+                new() { Texto = fornecedor.Documento },
+                new() { Texto = fornecedor.Email },
+                new() { Texto = fornecedor.Telefone },
+                new() { Texto = fornecedor.Ativo ? "Ativo" : "Inativo", BadgeClasse = fornecedor.Ativo ? "text-bg-success" : "text-bg-secondary" }
+            ],
+            Acoes = fornecedor.Ativo
+                ? [
+                    new() { Texto = "Detalhes", Acao = "Details", Classe = "btn-outline-secondary" },
+                    new() { Texto = "Editar", Acao = "Edit", Classe = "btn-outline-primary" },
+                    new() { Texto = "Arquivar", Acao = "Delete", Classe = "btn-outline-danger" }
+                  ]
+                : [
+                    new() { Texto = "Detalhes", Acao = "Details", Classe = "btn-outline-secondary" },
+                    new() { Texto = "Editar", Acao = "Edit", Classe = "btn-outline-primary" }
+                  ]
+        }).ToList()
+    };
 }
 
 <div class="container-fluid py-3">
@@ -45,38 +81,7 @@
                 </div>
             </form>
 
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead>
-                        <tr>
-                            <th scope="col">Nome</th><th scope="col">Razão social</th><th scope="col">Documento</th><th scope="col">E-mail</th><th scope="col">Telefone</th>
-                            <th scope="col">Status</th>
-                            <th scope="col" class="text-end">Ações</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                    @foreach (var item in Model)
-                    {
-                        <tr>
-                            <td>@item.Nome</td><td>@item.RazaoSocial</td><td>@item.Documento</td><td>@item.Email</td><td>@item.Telefone</td>
-                            <td><span class="badge @(item.Ativo ? "text-bg-success" : "text-bg-secondary")">@(item.Ativo ? "Ativo" : "Inativo")</span></td>
-                            <td class="text-end text-nowrap">
-                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Detalhes</a>
-                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Editar</a>
-                                @if (item.Ativo)
-                                {
-                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Arquivar</a>
-                                }
-                            </td>
-                        </tr>
-                    }
-                    @if (!Model.Any())
-                    {
-                        <tr><td colspan="7" class="text-center text-muted py-4">Nenhum cadastro encontrado.</td></tr>
-                    }
-                    </tbody>
-                </table>
-            </div>
+            @await Html.PartialAsync("_TabelaDados", tabela)
         </div>
     </div>
 </div>

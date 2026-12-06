@@ -3,5 +3,20 @@
     // Hover to view descriptions of existing attributes.
     // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
-    "configurations": []
+    "configurations": [
+        {
+            "name": "C#: Launch Startup Project",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build",
+            "program": "${workspaceFolder}/SimpleERP/bin/Debug/net8.0/SimpleERP.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/SimpleERP",
+            "stopAtEntry": false,
+            "env": {
+                "ASPNETCORE_ENVIRONMENT": "Development"
+            },
+            "runtimeExecutable": "/usr/share/dotnet/dotnet"
+        }
+    ]
 }

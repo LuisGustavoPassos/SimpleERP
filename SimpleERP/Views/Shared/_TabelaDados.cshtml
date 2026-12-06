@@ -1,0 +1,50 @@
+@model SimpleERP.ViewModels.TabelaDadosViewModel
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+        <thead>
+            <tr>
+                @foreach (var coluna in Model.Colunas)
+                {
+                    <th scope="col">@coluna.Titulo</th>
+                }
+                <th scope="col" class="text-end">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Linhas.Count == 0)
+            {
+                <tr>
+                    <td colspan="@(Model.Colunas.Count + 1)" class="text-center text-muted py-4">@Model.MensagemVazia</td>
+                </tr>
+            }
+            else
+            {
+                @foreach (var linha in Model.Linhas)
+                {
+                    <tr>
+                        @foreach (var celula in linha.Celulas)
+                        {
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(celula.BadgeClasse))
+                                {
+                                    <span class="badge @celula.BadgeClasse">@celula.Texto</span>
+                                }
+                                else
+                                {
+                                    @celula.Texto
+                                }
+                            </td>
+                        }
+                        <td class="text-end text-nowrap">
+                            @foreach (var acao in linha.Acoes)
+                            {
+                                <a asp-action="@acao.Acao" asp-route-id="@linha.Id" class="btn btn-sm @acao.Classe">@acao.Texto</a>
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>

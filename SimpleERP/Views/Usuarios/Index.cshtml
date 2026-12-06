@@ -1,41 +1,48 @@
-﻿@model IEnumerable<SimpleERP.ViewModels.UsuarioViewModel>
+@model IEnumerable<SimpleERP.ViewModels.UsuarioViewModel>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Usuários";
+    var tabela = new SimpleERP.ViewModels.TabelaDadosViewModel
+    {
+        MensagemVazia = "Nenhum usuário cadastrado.",
+        Colunas =
+        [
+            new() { Titulo = "Nome" },
+            new() { Titulo = "E-mail" },
+            new() { Titulo = "Telefone" }
+        ],
+        Linhas = Model.Select(usuario => new SimpleERP.ViewModels.TabelaLinhaViewModel
+        {
+            Id = usuario.Id,
+            Celulas =
+            [
+                new() { Texto = usuario.Nome },
+                new() { Texto = usuario.Email },
+                new() { Texto = usuario.TelefoneFormatado }
+            ],
+            Acoes =
+            [
+                new() { Texto = "Detalhes", Acao = "Details", Classe = "btn-outline-secondary" },
+                new() { Texto = "Editar", Acao = "Edit", Classe = "btn-outline-primary" },
+                new() { Texto = "Excluir", Acao = "Delete", Classe = "btn-outline-danger" }
+            ]
+        }).ToList()
+    };
 }
 
-<h1>Tabela de usuários</h1>  
-
-
-    <div class="d-grid gap-2 d-md-flex justify-content-md-start">
-        <a class="btn btn-primary" role="button"  class="btn btn-primary" asp-action="Create">Criar Novo</a>
+<div class="container-fluid py-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+        <div>
+            <p class="text-muted text-uppercase small mb-1">Administração</p>
+            <h1 class="h3 mb-1">Usuários</h1>
+            <p class="text-muted mb-0">Gerencie os usuários cadastrados no sistema.</p>
+        </div>
+        <a asp-action="Create" class="btn btn-primary">＋ Novo usuário</a>
     </div>
 
-        
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Nome)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Nome)
-                </td>
-                <td>
-                    <div class="btn-group" role="group" aria-label="example">
-                    <a role="button" class="btn btn-primary"  asp-action="Edit" asp-route-id="@item.Id">Edit</a> 
-                    <a role="button" class="btn btn-secondary" asp-action="Details" asp-route-id="@item.Id">Details</a> 
-                    <a role="button" class="btn btn-danger" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-                    </div>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            @await Html.PartialAsync("_TabelaDados", tabela)
+        </div>
+    </div>
+</div>
