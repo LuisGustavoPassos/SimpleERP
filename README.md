@@ -10,17 +10,17 @@ No código atual há uma estrutura visual compartilhada, CRUDs de usuários, pro
 
 ## Tecnologias
 
-- .NET 8 / ASP.NET Core MVC
-- Entity Framework Core 9.0.11
-- Npgsql 9.0.4 para PostgreSQL
+- .NET 10 / ASP.NET Core MVC
+- Entity Framework Core 10.0.15
+- Npgsql 10.0.4 para PostgreSQL
 - PostgreSQL em container Docker
 
 ## Pré-requisitos
 
 - Git
-- .NET 8 SDK (o projeto usa `net8.0`)
+- .NET 10 SDK (o projeto usa `net10.0`)
 - Docker Engine e Docker CLI em execução
-- Ferramenta `dotnet-ef` 9.x para administrar as migrações
+- Ferramenta `dotnet-ef` 10.0.15 para administrar as migrações
 
 Confira as instalações:
 
@@ -30,7 +30,7 @@ docker --version
 docker info
 ```
 
-O SDK precisa incluir suporte ao alvo .NET 8. Em distribuições Linux, instale o pacote do SDK 8 disponibilizado para sua distribuição, ou use o instalador oficial do .NET. O .NET 10 SDK também pode ser usado se sua instalação oferecer suporte ao alvo `net8.0`.
+O SDK precisa incluir suporte ao alvo .NET 10. Em distribuições Linux, instale o pacote do SDK 10 disponibilizado para sua distribuição ou use o instalador oficial do .NET.
 
 ## PostgreSQL com Docker
 
@@ -96,16 +96,16 @@ dotnet build SimpleERP.sln
 
 ## Aplicar as migrações ao banco
 
-As migrações estão versionadas em `SimpleERP/Migrations`. Instale a ferramenta global `dotnet-ef` na versão 9.0.11, compatível com a versão do EF Core usada pelo projeto:
+As migrações estão versionadas em `SimpleERP/Migrations`. Instale a ferramenta global `dotnet-ef` na versão 10.0.15, compatível com a versão do EF Core usada pelo projeto:
 
 ```bash
-dotnet tool install --global dotnet-ef --version 9.0.11
+dotnet tool install --global dotnet-ef --version 10.0.15
 ```
 
 Se já estiver instalada, atualize-a para essa versão:
 
 ```bash
-dotnet tool update --global dotnet-ef --version 9.0.11
+dotnet tool update --global dotnet-ef --version 10.0.15
 ```
 
 Confirme a ferramenta e liste as migrações:
